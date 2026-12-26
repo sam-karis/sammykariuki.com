@@ -1,0 +1,23 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import cv from '../data/cv.json';
+
+interface Props {
+  summaries?: boolean;
+}
+const { summaries = false } = Astro.props;
+---
+
+<ul class="border-b border-ink">
+  {
+    cv.experience.map(({ dates, company, url, role, summary }) => (
+      <li class="flex break-inside-avoid flex-wrap gap-x-8 border-t border-ink py-3 print:py-2">
+        <span class="flex-[0_0_210px] print:flex-[0_0_150px]">{dates}</span>
+        <div class="min-w-0 flex-[1_1_300px]">
+          <b>{url ? <ExternalLink href={url}>{company}</ExternalLink> : company}</b>, {role}
+          {summaries && <p>{summary}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>

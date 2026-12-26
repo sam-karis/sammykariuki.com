@@ -1,0 +1,171 @@
+{
+  "name": "Sammy Kariuki",
+  "title": "Senior software engineer",
+  "location": "Nairobi, Kenya (UTC+3)",
+  "email": "sammy@audriam.com",
+  "linkedin": "https://www.linkedin.com/in/sammy-kariuki/",
+  "github": "https://github.com/sam-karis",
+  "headline": "I build the data and AI systems behind reliable products.",
+  "intro": "Senior software engineer in Nairobi. Seven years with Tapestry in New York, where I set technical direction for a backend team, and three on Microsoft Azure Core.",
+  "availability": "Open to senior and lead roles, remote or in Kenya",
+  "experience": [
+    {
+      "dates": "Oct 2025 to now",
+      "company": "Audriam Technologies",
+      "url": "https://audriam.com",
+      "role": "founder and engineer",
+      "summary": "Building Areacode and software for small businesses in Kenya."
+    },
+    {
+      "dates": "Jul 2019 to Dec 2026",
+      "company": "Tapestry",
+      "role": "software engineer, senior from July 2025, contract via Andela",
+      "summary": "Backend architecture, data platform and AI features on Snowflake, PostgreSQL and AWS Bedrock."
+    },
+    {
+      "dates": "Sep 2022 to Sep 2025",
+      "company": "Microsoft Azure Core",
+      "role": "software engineer, alongside Tapestry",
+      "summary": "Incident automation, AI diagnostics and data pipelines, with ETL run time cut in half."
+    },
+    {
+      "dates": "Sep 2020 to Aug 2022",
+      "company": "Homeknock",
+      "role": "senior backend engineer, part-time",
+      "summary": "APIs and infrastructure for a London company, including the UK Land Registry integration."
+    },
+    {
+      "dates": "2018 to Jul 2019",
+      "company": "Andela",
+      "role": "software engineer, then team coordinator at Lifestores Healthcare",
+      "summary": "Led a backend team through its first API release and mentored junior developers."
+    },
+    {
+      "dates": "Jun 2016 to Apr 2018",
+      "company": "Bundi & Associates",
+      "role": "data analyst",
+      "summary": "Moved the firm to its own software and automated yearly dividends for more than 300 women groups."
+    }
+  ],
+  "certifications": [
+    "Kubernetes and Cloud Native (KCNA)",
+    "Codex API Deployment Practitioner, OpenAI",
+    "Azure Fundamentals, Microsoft",
+    "Data Science Specialization, Johns Hopkins"
+  ],
+  "education": [
+    "BSc Applied Statistics with Computing, Rongo University",
+    "CPA-K, KASNEB"
+  ],
+  "tools": [
+    "Python, TypeScript, Node.js, SQL",
+    "Snowflake, PostgreSQL, Redis",
+    "AWS, Azure, Kubernetes, Docker, Terraform",
+    "LangGraph, LangChain, AWS Bedrock"
+  ],
+  "work": {
+    "data": {
+      "title": "Data: a 30-second wait, cut to under two",
+      "intro": "At Tapestry, every API request worked through raw transactions while someone waited. The parameters kept changing, so there was no single answer to save. These are the fixes I weighed.",
+      "rejected": [
+        {
+          "option": "More indexes",
+          "reason": "Ruled out. The source tables were already well indexed, so there was little left to gain."
+        },
+        {
+          "option": "Redis cache",
+          "reason": "Not enough. We had it for hot queries, but with dynamic parameters the first run always missed, and many users paid for that first run."
+        },
+        {
+          "option": "Hybrid tables",
+          "reason": "Ruled out. We would have taken on the data engineering that keeps them up to date."
+        }
+      ],
+      "chosen": {
+        "option": "Views and dynamic tables",
+        "reason": "Chosen. Snowflake refreshes the dynamic tables by itself, so the answers are ready before anyone asks and there is no refresh job to look after."
+      }
+    },
+    "ai": {
+      "title": "AI: an answer other software can rely on",
+      "intro": "Tapestry’s delivery comments are free text. I built an API that reads them from Snowflake and asks a model on AWS Bedrock which of five delay reasons applies.",
+      "points": [
+        {
+          "lead": "A few worked examples",
+          "text": "in the prompt show the model what a good answer looks like."
+        },
+        {
+          "lead": "Structured output",
+          "text": "means the reply arrives in the same shape every time, so the code after it doesn’t have to guess."
+        },
+        {
+          "lead": "Evals before and after launch.",
+          "text": "I tested it against labelled data before production. Once it was live, we counted how often users changed the delay reason, which showed where the model was wrong in real use."
+        }
+      ],
+      "example": {
+        "comment": "Missed the vessel, papers came late from the factory",
+        "predicted": "Shipping",
+        "corrected": "Late paperwork"
+      },
+      "also": "Also at Tapestry: LangGraph agents for data pipelines, and LangChain tools that answer from Snowflake, PostgreSQL and Bedrock Knowledge Bases."
+    },
+    "devops": {
+      "title": "DevOps: six applications, one way to deploy",
+      "intro": "I led Tapestry’s move from AWS ECS to Kubernetes on EKS. We wanted to bring the cost down, and to give every application the same deployment so the next one is quick to set up.",
+      "also": "Also at Tapestry: CI/CD on AWS CodeBuild, an EKS cluster set up with Terraform, and test coverage taken from under 10% to 85%."
+    },
+    "microsoft": {
+      "title": "Microsoft: recovering thousands of servers a week",
+      "intro": "On Azure Core I automated recovery for faulty servers. An automated fix that goes wrong can spread fast, so it went out in phases to protect the rest of the fleet.",
+      "also": [
+        {
+          "title": "A first draft of the root cause",
+          "text": "I led the design of an AI tool that reads a failed server’s telemetry and drafts the explanation."
+        },
+        {
+          "title": "ETL in half the time",
+          "text": "I reworked the Kusto queries and ran the steps concurrently."
+        },
+        {
+          "title": "On call for Azure",
+          "text": "I took my turn on the rotation, handling incidents for customers worldwide."
+        }
+      ]
+    },
+    "areacode": {
+      "title": "Areacode: my own product, at a real gate",
+      "intro": "Many gated estates in Kenya still log visitors in a notebook. With Areacode, a guard records an entry in under thirty seconds on a cheap Android phone. It runs at an estate of more than 100 units, and I designed, built and operate it in TypeScript, Node.js and React.",
+      "url": "https://areacode.co.ke/"
+    }
+  },
+  "leadership": [
+    {
+      "lead": "I make the call and explain it.",
+      "text": "At Tapestry I set technical direction for a backend team of five and made the architecture decisions they built on."
+    },
+    {
+      "lead": "I get new teams shipping.",
+      "text": "At Lifestores Healthcare I led the backend through its first API release, reviewing code and pairing with junior developers."
+    },
+    {
+      "lead": "I teach what I learn.",
+      "text": "At Microsoft I ran team sessions, mostly on AI."
+    },
+    {
+      "lead": "I mentor new engineers.",
+      "text": "I’m teaching a small group of university students the software development lifecycle, and how to keep learning on their own, by building a club management app in FastAPI and React.",
+      "links": [
+        {
+          "label": "Web app code",
+          "url": "https://github.com/sam-karis/victus-club-web"
+        },
+        {
+          "label": "API code",
+          "url": "https://github.com/sam-karis/victus-club-api"
+        }
+      ]
+    }
+  ],
+  "contactHeadline": "Need someone to lead data, AI or platform work?"
+}

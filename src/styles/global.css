@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --color-paper: #f2f5f2;
+  --color-ink: #12201a;
+  --color-muted: #4a5a52;
+  --color-sage: #dce6df;
+  --color-blue: #1e3fcc;
+  --color-orange: #ff7a45;
+  --color-green: #0e5a3c;
+  --color-green-deep: #083d28;
+  --color-yellow: #ffe14d;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth motion-reduce:scroll-auto;
+  }
+  body {
+    @apply bg-paper font-sans text-[clamp(16px,1.25vw,17px)] leading-normal text-ink;
+  }
+  a {
+    @apply underline underline-offset-4 hover:decoration-2;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-current;
+  }
+}
+
+/* Full-width colour band whose content lines up with a 1152px column. */
+@utility band {
+  padding: clamp(40px, 5.6vw, 72px) max(24px, calc(50vw - 576px));
+}
+
+@utility section-title {
+  @apply text-[clamp(29px,3.5vw,46px)] leading-[1.03] font-extrabold text-balance;
+}
+
+@utility button {
+  @apply inline-flex min-h-13 cursor-pointer items-center bg-ink px-7 font-bold text-white no-underline outline-ink hover:bg-blue;
+}
+
+@utility text-link {
+  @apply inline-flex min-h-11 items-center font-semibold;
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+}

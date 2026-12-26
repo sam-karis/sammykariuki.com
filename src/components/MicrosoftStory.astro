@@ -1,0 +1,52 @@
+---
+import SectionIntro from './SectionIntro.astro';
+import cv from '../data/cv.json';
+
+const { title, intro, also } = cv.work.microsoft;
+// Phones get fewer, larger squares; the wide drawing would shrink to a blur.
+const fleets = [
+  { id: 'fleet-wide', class: 'hidden sm:block', width: 1152, phases: [[0, 36], [60, 204], [288, 864]] },
+  { id: 'fleet-phone', class: 'block sm:hidden', width: 324, phases: [[0, 24], [36, 72], [120, 204]] },
+];
+const fills = ['#FFE14D', '#FFFFFF', '#5E7A6D'];
+---
+
+<section class="band flex flex-col gap-[clamp(28px,3.8vw,48px)] bg-ink text-white">
+  <SectionIntro title={title} intro={intro} />
+  <figure class="flex flex-col gap-3">
+    {
+      fleets.map((fleet) => (
+        <svg
+          viewBox={`0 0 ${fleet.width} 120`}
+          role="img"
+          aria-label="A fleet of servers updated in three phases: a few first, then more, then everything else"
+          class:list={[fleet.class, 'h-auto w-full']}
+        >
+          <defs>
+            {fills.map((fill, i) => (
+              <pattern id={`${fleet.id}-${i}`} width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="9" height="9" fill={fill} />
+              </pattern>
+            ))}
+          </defs>
+          {fleet.phases.map(([x, width], i) => (
+            <rect x={x} width={width} height="120" fill={`url(#${fleet.id}-${i})`} />
+          ))}
+        </svg>
+      ))
+    }
+    <figcaption class="text-[14px] text-[#c5d1cb]">
+      A few servers first, then more, then the rest of the fleet. An illustration, not real counts.
+    </figcaption>
+  </figure>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-10 gap-y-8">
+    {
+      also.map(({ title, text }) => (
+        <div>
+          <h3 class="mb-1.5 text-[19px] leading-[1.3] font-bold">{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

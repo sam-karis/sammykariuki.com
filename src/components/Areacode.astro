@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import ExternalLink from './ExternalLink.astro';
+import cv from '../data/cv.json';
+
+const { title, intro, url } = cv.work.areacode;
+
+// Add src/assets/areacode.png (sample data only) and it appears here.
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/areacode.{png,jpg,jpeg,webp}', { eager: true });
+const screenshot = Object.values(files)[0]?.default;
+const frame = 'flex-[1_1_260px] max-w-[clamp(190px,22vw,280px)]';
+---
+
+<section id="areacode" class="band flex flex-wrap items-center gap-x-18 gap-y-8 bg-sage">
+  <div class="flex min-w-0 flex-[999_1_560px] flex-col items-start gap-6">
+    <h2 class="section-title">{title}</h2>
+    <p class="max-w-160">{intro}</p>
+    <svg
+      viewBox="0 0 1000 400"
+      role="img"
+      aria-label="1,000 dots, one for each daily gate crossing"
+      class="block h-auto w-full"
+    >
+      <defs>
+        <pattern id="gate-dot" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="6.5" class="fill-green"></circle>
+        </pattern>
+      </defs>
+      <rect width="1000" height="400" fill="url(#gate-dot)"></rect>
+    </svg>
+    <p>About 1,000 people and vehicles pass each day. Each dot is one of them.</p>
+    <ExternalLink href={url} class="text-link">Visit Areacode</ExternalLink>
+  </div>
+  {screenshot && <Image src={screenshot} alt="Areacode’s visitor entry screen for guards" width={560} class={frame} />}
+  {
+    !screenshot && import.meta.env.DEV && (
+      <div class:list={[frame, 'flex aspect-9/16 items-center justify-center bg-white p-4 text-center text-base']}>
+        Add src/assets/areacode.png
+      </div>
+    )
+  }
+</section>

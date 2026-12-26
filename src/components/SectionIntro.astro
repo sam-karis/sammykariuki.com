@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+}
+const { title, intro } = Astro.props;
+// Keep hyphenated words such as "30-second" on one line.
+const parts = title.split(/(\S+-\S+)/);
+---
+
+<div class="flex flex-wrap items-end gap-x-14 gap-y-4">
+  <h2 class="section-title min-w-0 flex-[1_1_520px]">{parts.map((part) => (part.includes('-') ? <span class="whitespace-nowrap">{part}</span> : part))}</h2>
+  <p class="min-w-0 flex-[1_1_380px]">{intro}</p>
+</div>

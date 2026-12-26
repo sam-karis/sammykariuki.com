@@ -1,0 +1,28 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import cv from '../data/cv.json';
+---
+
+<section class="band flex flex-wrap gap-x-14 gap-y-8 bg-sage">
+  <h2 class="section-title min-w-0 flex-[1_1_340px]">How I lead</h2>
+  <div class="flex min-w-0 flex-[999_1_560px] flex-col gap-5 text-[clamp(17px,1.5vw,19px)] leading-[1.45]">
+    {
+      cv.leadership.map(({ lead, text, links }) => (
+        <div>
+          <p>
+            <b>{lead}</b> {text}
+          </p>
+          {links && (
+            <p class="flex flex-wrap gap-x-6 text-base">
+              {links.map(({ label, url }) => (
+                <ExternalLink href={url} class="text-link">
+                  {label}
+                </ExternalLink>
+              ))}
+            </p>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>
