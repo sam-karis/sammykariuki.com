@@ -10,7 +10,7 @@ import photo from '../assets/photo.jpg';
     <a href="#top" class="flex min-h-11 items-center text-xl font-extrabold no-underline">{cv.name}</a>
     <nav aria-label="Main" class="flex flex-wrap gap-x-[clamp(10px,3.6vw,24px)] text-[clamp(15px,4.2vw,16px)] font-medium">
       {
-        ['Work', 'Areacode', 'Experience', 'Contact'].map((label) => (
+        ['Work', 'Experience', 'Contact'].map((label) => (
           <a href={`#${label.toLowerCase()}`} class="flex min-h-11 items-center">
             {label}
           </a>
