@@ -1,0 +1,9 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener" class={className}><slot /><span class="sr-only print:hidden"> (opens in a new tab)</span></a>

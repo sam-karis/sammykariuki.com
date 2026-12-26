@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import ExternalLink from './ExternalLink.astro';
+import cv from '../data/cv.json';
+import photo from '../assets/photo.jpg';
+---
+
+<div id="top" class="px-[max(24px,calc(50vw-576px))] pt-3 pb-[clamp(40px,5vw,72px)]">
+  <header class="flex flex-wrap items-center justify-between gap-x-6">
+    <a href="#top" class="flex min-h-11 items-center text-xl font-extrabold no-underline">{cv.name}</a>
+    <nav aria-label="Main" class="flex flex-wrap gap-x-[clamp(10px,3.6vw,24px)] text-[clamp(15px,4.2vw,16px)] font-medium">
+      {
+        ['Work', 'Areacode', 'Experience', 'Contact'].map((label) => (
+          <a href={`#${label.toLowerCase()}`} class="flex min-h-11 items-center">
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </header>
+  <div class="mt-[clamp(20px,4vw,56px)] grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_clamp(280px,28vw,360px)]">
+    <div class="flex flex-col items-start gap-[clamp(18px,2.2vw,28px)]">
+      <h1 class="text-[clamp(37px,5.2vw,68px)] leading-none font-extrabold tracking-[-0.015em] text-balance">
+        {cv.headline}
+      </h1>
+      <p class="max-w-150 text-[clamp(17px,1.5vw,19px)]">{cv.intro}</p>
+      <p class="text-[17px] leading-[1.7] font-semibold">
+        <span class="bg-yellow box-decoration-clone px-2 py-1">{cv.availability}</span>
+      </p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href={`mailto:${cv.email}`} class="button">Email me</a>
+        <a href="/cv/" class="text-link">Printable CV</a>
+        <ExternalLink href={cv.linkedin} class="text-link">LinkedIn</ExternalLink>
+        <ExternalLink href={cv.github} class="text-link">GitHub</ExternalLink>
+      </div>
+    </div>
+    <Image
+      src={photo}
+      alt="Sammy Kariuki outdoors in sunglasses and an olive overshirt"
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 1024px) 612px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-5/4 w-full object-cover object-[50%_30%] sm:aspect-video lg:aspect-4/5"
+    />
+  </div>
+</div>

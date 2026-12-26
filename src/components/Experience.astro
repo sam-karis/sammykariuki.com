@@ -1,0 +1,29 @@
+---
+import cv from '../data/cv.json';
+import ExperienceList from './ExperienceList.astro';
+
+const lists: [string, string[]][] = [
+  ['Certifications', cv.certifications],
+  ['Education', cv.education],
+  ['Tools', cv.tools],
+];
+---
+
+<section id="experience" class="band flex flex-col gap-8">
+  <h2 class="section-title">Experience</h2>
+  <ExperienceList />
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-10 gap-y-5.5 pt-2">
+    {
+      lists.map(([title, items]) => (
+        <div>
+          <h3 class="mb-2 text-[19px] font-bold">{title}</h3>
+          <ul>
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

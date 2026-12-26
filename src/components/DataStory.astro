@@ -1,0 +1,31 @@
+---
+import SectionIntro from './SectionIntro.astro';
+import cv from '../data/cv.json';
+
+const { title, intro, rejected, chosen } = cv.work.data;
+const row = 'flex flex-wrap items-center gap-x-14 border-t border-[#7f93ec]';
+const option = 'min-w-0 flex-[1_1_520px] text-[clamp(27px,3.4vw,44px)]';
+const reason = 'min-w-0 flex-[1_1_380px]';
+---
+
+<section id="work" class="band flex flex-col gap-[clamp(28px,4.4vw,56px)] bg-blue text-white">
+  <SectionIntro title={title} intro={intro} />
+  <ul class="border-b border-[#7f93ec]">
+    {
+      rejected.map((item) => (
+        <li class:list={[row, 'gap-y-1 py-4.5']}>
+          <s class:list={[option, 'leading-[1.05] font-bold text-[#c3ceff] decoration-orange decoration-4']}>
+            {item.option}
+          </s>
+          <p class={reason}>{item.reason}</p>
+        </li>
+      ))
+    }
+    <li class:list={[row, 'gap-y-3 py-6.5']}>
+      <strong class:list={[option, 'leading-[1.1] font-extrabold']}>
+        <span class="bg-yellow box-decoration-clone px-3 text-ink">{chosen.option}</span>
+      </strong>
+      <p class:list={[reason, 'font-semibold']}>{chosen.reason}</p>
+    </li>
+  </ul>
+</section>

@@ -1,0 +1,40 @@
+---
+import cv from '../data/cv.json';
+
+const { title, intro, points, example, also } = cv.work.ai;
+const label = 'text-[14px] text-muted';
+---
+
+<section class="band flex flex-wrap items-center gap-x-18 gap-y-8 bg-orange">
+  <div class="flex min-w-0 flex-[1_1_460px] flex-col gap-6">
+    <h2 class="section-title">{title}</h2>
+    <p>{intro}</p>
+    {
+      points.map(({ lead, text }) => (
+        <p>
+          <b>{lead}</b> {text}
+        </p>
+      ))
+    }
+  </div>
+  <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5 bg-white p-[clamp(22px,2.5vw,32px)]">
+    <div>
+      <p class={label}>Delivery comment</p>
+      <p class="text-[20px] leading-[1.35] font-medium">“{example.comment}”</p>
+    </div>
+    <div>
+      <p class={label}>Model’s reply</p>
+      <p class="bg-ink px-4 py-3.5 font-mono text-[15px] wrap-anywhere text-white">{`{ "delay_reason": "${example.predicted}" }`}</p>
+    </div>
+    <div>
+      <p class={label}>User’s correction</p>
+      <p class="flex flex-wrap gap-x-3.5 gap-y-1 text-[26px] leading-tight font-extrabold">
+        <s class="text-muted decoration-[#d9480f] decoration-4">{example.predicted}</s>
+        <span class="bg-yellow px-2">{example.corrected}</span>
+      </p>
+    </div>
+    <p class="border-t-2 border-ink pt-4 font-semibold">Counted as one correction in the eval</p>
+    <p class={label}>A made-up example, not real Tapestry data.</p>
+  </div>
+  <p class="flex-[1_1_100%] border-t border-ink pt-5">{also}</p>
+</section>

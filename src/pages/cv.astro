@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import cv from '../data/cv.json';
+
+const short = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, '');
+const lists: [string, string[]][] = [
+  ['Tools', cv.tools],
+  ['Certifications', cv.certifications],
+  ['Education', cv.education],
+];
+const heading = 'mb-3 text-xl font-bold print:mb-1 print:text-[12pt]';
+---
+
+<Base title={`CV: ${cv.name}`} description={`CV of ${cv.name}, ${cv.title.toLowerCase()} in Nairobi, Kenya.`}>
+  <main class="mx-auto max-w-220 space-y-10 px-6 py-10 print:max-w-none print:space-y-4 print:p-0">
+    <div class="flex justify-between print:hidden">
+      <a href="/" class="flex min-h-11 items-center">Back to the site</a>
+      <button
+        type="button"
+        id="print"
+        class="button"
+      >
+        Print or save as PDF
+      </button>
+    </div>
+    <header>
+      <h1 class="text-5xl font-extrabold print:text-[24pt]">{cv.name}</h1>
+      <p class="mt-2 text-muted">{cv.title}, {cv.location}</p>
+      <p class="mt-1 flex flex-wrap gap-x-6 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center print:[&_a]:min-h-0">
+        <a href={`mailto:${cv.email}`}>{cv.email}</a>
+        <ExternalLink href={cv.linkedin}>{short(cv.linkedin)}</ExternalLink>
+        <ExternalLink href={cv.github}>{short(cv.github)}</ExternalLink>
+      </p>
+    </header>
+    <p>{cv.intro}</p>
+    <section>
+      <h2 class={heading}>Experience</h2>
+      <ExperienceList summaries />
+    </section>
+    {
+      lists.map(([title, items]) => (
+        <section class="break-inside-avoid">
+          <h2 class={heading}>{title}</h2>
+          <ul>
+            {items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+</Base>
+
+<script>
+  document.querySelector('#print')!.addEventListener('click', () => window.print());
+</script>

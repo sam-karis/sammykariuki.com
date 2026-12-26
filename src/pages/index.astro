@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import DataStory from '../components/DataStory.astro';
+import Areacode from '../components/Areacode.astro';
+import AiStory from '../components/AiStory.astro';
+import DevOpsStory from '../components/DevOpsStory.astro';
+import MicrosoftStory from '../components/MicrosoftStory.astro';
+import Leadership from '../components/Leadership.astro';
+import Experience from '../components/Experience.astro';
+import Footer from '../components/Footer.astro';
+import cv from '../data/cv.json';
+---
+
+<Base title={`${cv.name}, ${cv.title.toLowerCase()}`} description={cv.intro}>
+  <main>
+    <Hero />
+    <DataStory />
+    <Areacode />
+    <AiStory />
+    <DevOpsStory />
+    <MicrosoftStory />
+    <Leadership />
+    <Experience />
+  </main>
+  <Footer />
+</Base>

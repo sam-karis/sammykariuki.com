@@ -17,3 +17,6 @@ dist/
 # Logs and OS files
 *.log
 .DS_Store
+
+# Unused portrait options
+src/assets/photo[0-9]*
