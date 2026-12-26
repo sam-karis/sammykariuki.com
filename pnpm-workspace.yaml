@@ -1,0 +1,5 @@
+# Wrangler's dependencies ship prebuilt binaries, so their install scripts aren't needed.
+# pnpm stops the install unless each one is listed here.
+allowBuilds:
+  esbuild: false
+  workerd: false

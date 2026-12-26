@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sammykariuki-com",
+  "compatibility_date": "2026-12-17",
+  // Static site: Cloudflare serves the build output, with no Worker code.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Pull requests get their own preview URL.
+  "previews": {}
+}
