@@ -30,6 +30,7 @@ const heading = 'mb-3 text-xl font-bold print:mb-1 print:text-[12pt]';
       <p class="mt-2 text-muted">{cv.title}, {cv.location}</p>
       <p class="mt-1 flex flex-wrap gap-x-6 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center print:[&_a]:min-h-0">
         <a href={`mailto:${cv.email}`}>{cv.email}</a>
+        <span class="hidden print:inline"><a href={Astro.site}>{Astro.site!.host}</a></span>
         <ExternalLink href={cv.linkedin}>{short(cv.linkedin)}</ExternalLink>
         <ExternalLink href={cv.github}>{short(cv.github)}</ExternalLink>
       </p>
