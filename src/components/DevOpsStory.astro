@@ -3,19 +3,19 @@ import SectionIntro from './SectionIntro.astro';
 import cv from '../data/cv.json';
 
 const { title, intro, also } = cv.work.devops;
-const box = 'flex h-28 min-w-0 flex-1 items-center justify-center';
+const box = 'flex h-20 min-w-0 flex-1 items-center justify-center sm:h-28';
 ---
 
 <section class="band flex flex-col gap-[clamp(28px,3.8vw,48px)] bg-green text-white">
   <SectionIntro title={title} intro={intro} />
   <div
     role="img"
-    aria-label="Six applications standing on one shared deployment standard, with a space ready for the next application"
+    aria-label="Six applications standing on one shared deployment standard on Kubernetes (EKS), with a space ready for the next application. Underneath, shared services: auth, CDN, CMS and Snowflake."
     class="flex flex-col gap-2 text-center font-bold"
   >
-    <div class="flex gap-2 text-[clamp(14px,1.6vw,20px)] leading-[1.1]">
+    <div class="grid grid-cols-4 gap-2 text-[clamp(14px,1.6vw,20px)] leading-[1.1] sm:flex">
       {[1, 2, 3, 4, 5, 6].map((n) => <div class:list={[box, 'bg-paper text-ink']}>App<br />{n}</div>)}
-      <div class:list={[box, 'border-3 border-dashed border-yellow text-yellow']}>Next app</div>
+      <div class:list={[box, 'col-span-2 border-3 border-dashed border-yellow text-yellow']}>Next app</div>
     </div>
     <div class="bg-yellow px-3 py-4.5 text-[clamp(18px,1.9vw,24px)] leading-[1.15] text-ink">
       One deployment standard on Kubernetes (EKS)
